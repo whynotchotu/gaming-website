@@ -1,0 +1,218 @@
+.shop-preview-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.preview-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.preview-header h2 {
+  font-size: 2.8rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.preview-header p {
+  color: #a0a0a0;
+  font-size: 1.1rem;
+}
+
+.preview-grid-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.preview-grid-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.preview-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 75%; /* Center constraint forcing exact symmetry */
+  margin: 0 auto;
+}
+
+.preview-card {
+  background: rgba(15, 15, 15, 0.8);
+  border: 1px solid rgba(183, 75, 75, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(183, 75, 75, 0.6);
+  box-shadow: 0 10px 25px rgba(183, 75, 75, 0.2);
+}
+
+.preview-img-wrapper {
+  height: 160px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  filter: grayscale(30%) contrast(110%);
+}
+
+.preview-card:hover .preview-img-wrapper img {
+  transform: scale(1.08);
+  filter: grayscale(0%) contrast(120%);
+}
+
+.preview-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(5,5,5,0.9) 100%);
+  pointer-events: none;
+}
+
+.preview-info {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.5);
+}
+
+.preview-info h4 {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+
+.preview-price {
+  color: #b74b4b;
+  font-weight: bold;
+}
+
+.btn-quick-add {
+  background: rgba(183, 75, 75, 0.2);
+  color: #fff;
+  border: 1px solid #b74b4b;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-quick-add:hover {
+  background: #b74b4b;
+}
+
+.btn-explore {
+  background: #b74b4b;
+  color: #fff;
+  padding: 1rem 3rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(183, 75, 75, 0.3);
+}
+
+.btn-explore:hover {
+  background: #d84545;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(183, 75, 75, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .preview-grid-top { grid-template-columns: repeat(2, 1fr); }
+  .preview-grid-bottom { grid-template-columns: repeat(2, 1fr); width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .shop-preview-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .preview-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .preview-grid-wrapper {
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Force vertical scrolling format on tight mobile (1 column) */
+  .preview-grid-top, .preview-grid-bottom {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 1.25rem;
+  }
+
+  /* Tweak card to look better vertically */
+  .preview-img-wrapper {
+    height: 180px; 
+  }
+
+  .preview-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .preview-info h4 {
+    white-space: normal;
+    max-width: 100%;
+    font-size: 1.1rem;
+  }
+
+  .preview-price {
+    font-size: 1.1rem;
+  }
+
+  .btn-quick-add {
+    width: 100%; /* Large, touch friendly element */
+    padding: 0.85rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .btn-explore {
+    width: 100%;
+    padding: 1.15rem;
+    font-size: 1.15rem;
+  }
+}
+
